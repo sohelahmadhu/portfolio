@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Service Unavailable</title>
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -119,7 +121,6 @@
             line-height: 1.55;
         }
 
-        /* Secret clickable name */
         .secret-name {
             color: #fbbf24;
             font-weight: 700;
@@ -127,9 +128,11 @@
             user-select: none;
             transition: 0.15s;
         }
+
         .secret-name:hover {
             text-decoration: underline;
         }
+
         .secret-name:active {
             opacity: 0.7;
         }
@@ -165,33 +168,6 @@
             line-height: 1.45;
         }
 
-        /* Hidden Access Button */
-        .access-btn {
-            display: none;
-            margin: 0 auto 20px;
-            background: #22c55e;
-            color: white;
-            border: none;
-            padding: 14px 32px;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            animation: fadeIn 0.4s ease;
-        }
-
-        .access-btn:hover {
-            background: #16a34a;
-            transform: translateY(-1px);
-            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.3);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         .btn {
             display: inline-flex;
             align-items: center;
@@ -219,17 +195,36 @@
             color: #475569;
         }
 
-        .click-hint {
-            font-size: 11px;
-            color: #475569;
-            margin-top: 8px;
-            opacity: 0;
-            transition: 0.3s;
+        /* Vault iframe */
+        .vault-frame {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #0b0f19;
+            z-index: 99999;
+        }
+
+        @media (max-width: 480px) {
+            .error-code {
+                font-size: 62px;
+            }
+
+            .title {
+                font-size: 20px;
+            }
+
+            .permission-box {
+                padding: 16px;
+            }
         }
     </style>
 </head>
+
 <body>
-    <div class="container">
+
+    <div class="container" id="gatePage">
 
         <div class="status-badge">
             <span class="status-dot"></span>
@@ -237,29 +232,25 @@
         </div>
 
         <div class="error-code">503</div>
+
         <div class="title">We'll be back shortly</div>
+
         <div class="subtitle">
             Our systems are currently undergoing maintenance.<br>
             Please check back in a few minutes.
         </div>
 
-        <!-- Permission Notice -->
         <div class="permission-box">
             <div class="permission-title">Access Restricted</div>
+
             <div class="permission-text">
-                You can't login without 
-                <span class="secret-name" id="secretName">Admin (Sohel)</span> 
+                You can't login without
+                <span class="secret-name" id="secretName">Admin (Sohel)</span>
                 permission.<br>
                 Please take permission first before trying again.
             </div>
         </div>
 
-        <!-- Hidden Access Button (appears after 3 clicks) -->
-        <button class="access-btn" id="accessBtn" onclick="goToSite()">
-            Access Granted — Enter Site
-        </button>
-
-        <!-- Clean Meme Section -->
         <div class="meme-card">
             <div class="meme-label">System Message</div>
             <div class="meme-text" id="memeText">Loading...</div>
@@ -273,56 +264,121 @@
         <div class="footer">
             Error Code: 503 • Temporary Interruption
         </div>
+
     </div>
 
     <script>
-        // ====================== CONFIG ======================
-        // Yahan apni real site ka URL daalo
-        const REAL_SITE_URL = "https://sohelahmadhu.github.io/vault/";   // ← Change this
-        // ====================================================
+        // ================= CONFIG =================
+
+        const REAL_SITE_URL =
+            "https://sohelahmadhu.github.io/vault/";
+
+        const REQUIRED_CLICKS = 3;
+
+        // ==========================================
 
         let clickCount = 0;
+        let vaultOpened = false;
 
-        const secretName = document.getElementById('secretName');
-        const accessBtn = document.getElementById('accessBtn');
+        const secretName = document.getElementById("secretName");
 
-        secretName.addEventListener('click', function() {
+        secretName.addEventListener("click", function () {
+
+            if (vaultOpened) return;
+
             clickCount++;
 
-            // Small visual feedback
-            this.style.color = '#fde68a';
+            this.style.color = "#fde68a";
+
             setTimeout(() => {
-                this.style.color = '#fbbf24';
+                this.style.color = "#fbbf24";
             }, 150);
 
-            if (clickCount >= 3) {
-                accessBtn.style.display = 'inline-block';
+            if (clickCount >= REQUIRED_CLICKS) {
+                openVault();
             }
         });
 
-        function goToSite() {
-            window.location.href = REAL_SITE_URL;
+        function openVault() {
+
+            if (vaultOpened) return;
+
+            vaultOpened = true;
+
+            const frame = document.createElement("iframe");
+
+            frame.className = "vault-frame";
+            frame.src = REAL_SITE_URL;
+            frame.title = "Sohel Vault";
+
+            document.body.appendChild(frame);
+
+            document.getElementById("gatePage").style.display = "none";
         }
 
-        // Random clean messages
+        // Random system messages
+
         const messages = [
-            { text: "Server went to buy milk...", sub: "Still waiting for it to return." },
-            { text: "Big brain time failed.", sub: "We temporarily ran out of brain cells." },
-            { text: "Server is taking a short nap.", sub: "Do not disturb mode is currently on." },
-            { text: "Under construction (again).", sub: "Engineers are working on it." },
-            { text: "Lost connection to the mothership.", sub: "Trying to re-establish signal." },
-            { text: "Backend is on a coffee break.", sub: "It promised to be back soon." },
-            { text: "Magic is being restored.", sub: "Please wait while we reboot reality." },
-            { text: "Battery low on the servers.", sub: "Someone forgot to plug them in." },
-            { text: "Currently in the cloud... literally.", sub: "Fog of war has been activated." },
-            { text: "Temporarily offline for upgrades.", sub: "Coming back stronger." },
-            { text: "Thinking really hard...", sub: "Still thinking." },
-            { text: "The door is temporarily locked.", sub: "We seem to have lost the keys." }
+            {
+                text: "Server went to buy milk...",
+                sub: "Still waiting for it to return."
+            },
+            {
+                text: "Big brain time failed.",
+                sub: "We temporarily ran out of brain cells."
+            },
+            {
+                text: "Server is taking a short nap.",
+                sub: "Do not disturb mode is currently on."
+            },
+            {
+                text: "Under construction (again).",
+                sub: "Engineers are working on it."
+            },
+            {
+                text: "Lost connection to the mothership.",
+                sub: "Trying to re-establish signal."
+            },
+            {
+                text: "Backend is on a coffee break.",
+                sub: "It promised to be back soon."
+            },
+            {
+                text: "Magic is being restored.",
+                sub: "Please wait while we reboot reality."
+            },
+            {
+                text: "Battery low on the servers.",
+                sub: "Someone forgot to plug them in."
+            },
+            {
+                text: "Currently in the cloud... literally.",
+                sub: "Fog of war has been activated."
+            },
+            {
+                text: "Temporarily offline for upgrades.",
+                sub: "Coming back stronger."
+            },
+            {
+                text: "Thinking really hard...",
+                sub: "Still thinking."
+            },
+            {
+                text: "The door is temporarily locked.",
+                sub: "We seem to have lost the keys."
+            }
         ];
 
-        const random = messages[Math.floor(Math.random() * messages.length)];
-        document.getElementById('memeText').textContent = random.text;
-        document.getElementById('memeSub').textContent = random.sub;
+        const randomMessage =
+            messages[Math.floor(Math.random() * messages.length)];
+
+        document.getElementById("memeText").textContent =
+            randomMessage.text;
+
+        document.getElementById("memeSub").textContent =
+            randomMessage.sub;
+
     </script>
+
 </body>
 </html>
