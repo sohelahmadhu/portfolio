@@ -2,383 +2,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Unavailable</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Restricted</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: #080d18;
+      color: #fff;
+      font-family: Inter, sans-serif;
+    }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #0b0f19;
-            color: #e2e8f0;
-            padding: 24px;
-            position: relative;
-            overflow: hidden;
-        }
+    .container {
+      width: 100%;
+      max-width: 540px;
+      padding: 35px 28px;
+      text-align: center;
+      background: #111a2b;
+      border: 1px solid #26334b;
+      border-radius: 20px;
+      box-shadow: 0 20px 70px #0008;
+    }
 
-        body::before {
-            content: '';
-            position: absolute;
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-        }
+    .status {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid #713b45;
+      border-radius: 30px;
+      background: #351d29;
+      color: #ff9ba8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
 
-        .container {
-            max-width: 480px;
-            width: 100%;
-            text-align: center;
-            position: relative;
-            z-index: 2;
-        }
+    .error {
+      margin: 22px 0 8px;
+      color: #ff6477;
+      font-size: 65px;
+      font-weight: 800;
+    }
 
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(239, 68, 68, 0.1);
-            color: #f87171;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 100px;
-            letter-spacing: 0.3px;
-            margin-bottom: 28px;
-            border: 1px solid rgba(239, 68, 68, 0.15);
-        }
+    h1 {
+      margin-bottom: 12px;
+      font-size: 25px;
+      line-height: 1.3;
+    }
 
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            background: #f87171;
-            border-radius: 50%;
-            animation: pulse 1.6s ease-in-out infinite;
-        }
+    .subtitle {
+      color: #aab5c8;
+      font-size: 14px;
+      line-height: 1.7;
+    }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
+    .permission {
+      margin-top: 27px;
+      padding: 19px;
+      border: 1px solid #2d3c56;
+      border-radius: 13px;
+      background: #0c1423;
+      color: #aab5c8;
+      font-size: 13px;
+      line-height: 1.8;
+    }
 
-        .error-code {
-            font-size: 72px;
-            font-weight: 700;
-            color: #f8fafc;
-            letter-spacing: -3px;
-            line-height: 1;
-            margin-bottom: 16px;
-        }
+    .admin {
+      color: #7db7ff;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
 
-        .title {
-            font-size: 22px;
-            font-weight: 600;
-            color: #f1f5f9;
-            margin-bottom: 12px;
-        }
+    .meme {
+      margin-top: 18px;
+      padding: 17px;
+      border-radius: 12px;
+      background: #19253a;
+      color: #dce5f5;
+      font-size: 13px;
+      line-height: 1.7;
+    }
 
-        .subtitle {
-            font-size: 15px;
-            color: #94a3b8;
-            line-height: 1.65;
-            margin-bottom: 32px;
-        }
+    button {
+      margin-top: 22px;
+      padding: 12px 25px;
+      border: 0;
+      border-radius: 9px;
+      background: #263750;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-        .permission-box {
-            background: rgba(245, 158, 11, 0.07);
-            border: 1px solid rgba(245, 158, 11, 0.18);
-            border-radius: 14px;
-            padding: 18px 20px;
-            margin-bottom: 28px;
-            text-align: left;
-        }
+    button:hover { background: #344a69; }
 
-        .permission-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: #fbbf24;
-            margin-bottom: 8px;
-        }
+    .footer {
+      margin-top: 25px;
+      color: #718099;
+      font-size: 11px;
+    }
 
-        .permission-text {
-            font-size: 13.5px;
-            color: #d1d5db;
-            line-height: 1.55;
-        }
-
-        .secret-name {
-            color: #fbbf24;
-            font-weight: 700;
-            cursor: pointer;
-            user-select: none;
-            transition: 0.15s;
-        }
-
-        .secret-name:hover {
-            text-decoration: underline;
-        }
-
-        .secret-name:active {
-            opacity: 0.7;
-        }
-
-        .meme-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 16px;
-            padding: 26px 24px;
-            margin-bottom: 28px;
-        }
-
-        .meme-label {
-            font-size: 11px;
-            font-weight: 600;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 12px;
-        }
-
-        .meme-text {
-            font-size: 16.5px;
-            font-weight: 600;
-            color: #e2e8f0;
-            margin-bottom: 6px;
-            line-height: 1.4;
-        }
-
-        .meme-sub {
-            font-size: 13.5px;
-            color: #64748b;
-            line-height: 1.45;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: #6366f1;
-            color: white;
-            border: none;
-            padding: 13px 32px;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .btn:hover {
-            background: #4f46e5;
-            transform: translateY(-1px);
-            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
-        }
-
-        .footer {
-            margin-top: 40px;
-            font-size: 12px;
-            color: #475569;
-        }
-
-        /* Vault iframe */
-        .vault-frame {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-            background: #0b0f19;
-            z-index: 99999;
-        }
-
-        @media (max-width: 480px) {
-            .error-code {
-                font-size: 62px;
-            }
-
-            .title {
-                font-size: 20px;
-            }
-
-            .permission-box {
-                padding: 16px;
-            }
-        }
-    </style>
+    #vaultFrame {
+      display: none;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #080d18;
+      z-index: 9999;
+    }
+  </style>
 </head>
 
 <body>
 
-    <div class="container" id="gatePage">
+  <main class="container" id="gate">
+    <div class="status">ACCESS RESTRICTED</div>
 
-        <div class="status-badge">
-            <span class="status-dot"></span>
-            Service Unavailable
-        </div>
+    <div class="error">503</div>
 
-        <div class="error-code">503</div>
+    <h1>BRO, THIS IS NOT YOUR AREA</h1>
 
-        <div class="title">We'll be back shortly</div>
+    <p class="subtitle">
+      Nice try. The admin has trust issues.
+    </p>
 
-        <div class="subtitle">
-            Our systems are currently undergoing maintenance.<br>
-            Please check back in a few minutes.
-        </div>
-
-        <div class="permission-box">
-            <div class="permission-title">Access Restricted</div>
-
-            <div class="permission-text">
-                You can't login without
-                <span class="secret-name" id="secretName">Admin (Sohel)</span>
-                permission.<br>
-                Please take permission first before trying again.
-            </div>
-        </div>
-
-        <div class="meme-card">
-            <div class="meme-label">System Message</div>
-            <div class="meme-text" id="memeText">Loading...</div>
-            <div class="meme-sub" id="memeSub"></div>
-        </div>
-
-        <button class="btn" onclick="location.reload()">
-            Try Again
-        </button>
-
-        <div class="footer">
-            Error Code: 503 • Temporary Interruption
-        </div>
-
+    <div class="permission">
+      You don't have permission to access this page.<br>
+      If you believe this is a mistake, contact
+      <span class="admin" id="admin">Admin (Sohel)</span>.
     </div>
 
-    <script>
-        // ================= CONFIG =================
+    <div class="meme" id="meme">
+      The admin is checking your intentions...
+    </div>
 
-        const REAL_SITE_URL =
-            "https://sohelahmadhu.github.io/vault/";
+    <button onclick="changeMessage()">TRY AGAIN</button>
 
-        const REQUIRED_CLICKS = 3;
+    <div class="footer">
+      Error Code: 503 • Admin Is Watching
+    </div>
+  </main>
 
-        // ==========================================
+  <iframe id="vaultFrame" title="Private Vault"></iframe>
 
-        let clickCount = 0;
-        let vaultOpened = false;
+  <script>
+    // Your actual Vault website
+    const REAL_SITE_URL = "https://sohelahmadhu.github.io/vault/";
 
-        const secretName = document.getElementById("secretName");
+    // Secret keyboard code uses the current local time (HHMM).
+    // Example: 9:44 AM = 0944, 2:07 PM = 1407.
+    let typedCode = "";
+    let lastKeyTime = 0;
 
-        secretName.addEventListener("click", function () {
+    function getCurrentTimeCode() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      return hours + minutes;
+    }
 
-            if (vaultOpened) return;
+    function openVault() {
+      const frame = document.getElementById("vaultFrame");
 
-            clickCount++;
+      frame.src = REAL_SITE_URL;
+      frame.style.display = "block";
 
-            this.style.color = "#fde68a";
+      document.getElementById("gate").style.display = "none";
+    }
 
-            setTimeout(() => {
-                this.style.color = "#fbbf24";
-            }, 150);
+    document.addEventListener("keydown", function(event) {
+      // Ignore shortcuts and keys typed into editable fields.
+      if (
+        event.ctrlKey ||
+        event.altKey ||
+        event.metaKey ||
+        event.target.isContentEditable ||
+        ["INPUT", "TEXTAREA", "SELECT"].includes(event.target.tagName)
+      ) {
+        return;
+      }
 
-            if (clickCount >= REQUIRED_CLICKS) {
-                openVault();
-            }
-        });
+      if (!/^[0-9]$/.test(event.key)) return;
 
-        function openVault() {
+      const now = Date.now();
 
-            if (vaultOpened) return;
+      // Reset if the user pauses between digits.
+      if (now - lastKeyTime > 3000) {
+        typedCode = "";
+      }
 
-            vaultOpened = true;
+      lastKeyTime = now;
+      typedCode += event.key;
 
-            const frame = document.createElement("iframe");
+      // Keep only the latest four digits.
+      typedCode = typedCode.slice(-4);
 
-            frame.className = "vault-frame";
-            frame.src = REAL_SITE_URL;
-            frame.title = "Sohel Vault";
+      if (typedCode === getCurrentTimeCode()) {
+        typedCode = "";
+        openVault();
+      }
+    });
 
-            document.body.appendChild(frame);
+    // Random messages for the gate page.
+    const messages = [
+      "The admin is checking your intentions...",
+      "Access denied. Confidence detected, permission missing.",
+      "Nice try. The server is not impressed.",
+      "This page has trust issues.",
+      "Admin says: not so fast, bro.",
+      "You are early. Or maybe just lost."
+    ];
 
-            document.getElementById("gatePage").style.display = "none";
-        }
+    function changeMessage() {
+      const random = Math.floor(Math.random() * messages.length);
+      document.getElementById("meme").textContent = messages[random];
+    }
 
-        // Random system messages
-
-        const messages = [
-            {
-                text: "Server went to buy milk...",
-                sub: "Still waiting for it to return."
-            },
-            {
-                text: "Big brain time failed.",
-                sub: "We temporarily ran out of brain cells."
-            },
-            {
-                text: "Server is taking a short nap.",
-                sub: "Do not disturb mode is currently on."
-            },
-            {
-                text: "Under construction (again).",
-                sub: "Engineers are working on it."
-            },
-            {
-                text: "Lost connection to the mothership.",
-                sub: "Trying to re-establish signal."
-            },
-            {
-                text: "Backend is on a coffee break.",
-                sub: "It promised to be back soon."
-            },
-            {
-                text: "Magic is being restored.",
-                sub: "Please wait while we reboot reality."
-            },
-            {
-                text: "Battery low on the servers.",
-                sub: "Someone forgot to plug them in."
-            },
-            {
-                text: "Currently in the cloud... literally.",
-                sub: "Fog of war has been activated."
-            },
-            {
-                text: "Temporarily offline for upgrades.",
-                sub: "Coming back stronger."
-            },
-            {
-                text: "Thinking really hard...",
-                sub: "Still thinking."
-            },
-            {
-                text: "The door is temporarily locked.",
-                sub: "We seem to have lost the keys."
-            }
-        ];
-
-        const randomMessage =
-            messages[Math.floor(Math.random() * messages.length)];
-
-        document.getElementById("memeText").textContent =
-            randomMessage.text;
-
-        document.getElementById("memeSub").textContent =
-            randomMessage.sub;
-
-    </script>
+    // Clicking Admin changes the message.
+    document.getElementById("admin").addEventListener("click", function() {
+      changeMessage();
+    });
+  </script>
 
 </body>
 </html>
